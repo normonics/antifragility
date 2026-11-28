@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Antifragility Lab — stress, recovery, adaptation</title>
+  <meta name="description" content="Explore two- and three-state stress–recovery models. Vary parameters, compare schedules, and export reproducible experiments.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%231e5f51'/%3E%3Cpath d='M6 25Q13 35 19 20T34 13' fill='none' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css"><script type="module" src="app.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="./" aria-label="Antifragility Lab home"><svg viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="8" fill="#1e5f51"/><path d="M5 22Q11 30 17 17T29 11" fill="none" stroke="#fff" stroke-width="2"/></svg>Antifragility <span>Lab</span></a>
+  <div class="toplinks"><span class="edition">NORMONICS / RESEARCH NOTEBOOK</span><a href="paper.pdf">Working paper <span aria-hidden="true">↗</span></a></div>
+</header>
+<main>
+  <div class="page-title"><div><p class="eyebrow">EXPERIMENT 01 · DYNAMICS WITH MEMORY</p><h1>Stress, recovery, adaptation.</h1><p class="lede">Explore when loading depletes capacity—and recovery builds it back.</p></div><div class="live-status"><i></i> Live simulation</div></div>
+  <div class="workspace">
+    <aside class="controls" aria-label="Model controls">
+      <div class="control-top"><h2>Your experiment</h2><button id="reset" class="text-button">Reset</button></div>
+      <div class="model-switch" role="group" aria-label="Model"><button data-model="three" aria-pressed="true">Three-state</button><button data-model="two" aria-pressed="false">Two-state</button></div>
+      <p class="control-hint" id="model-hint">Adaptation signal + fatigue + capacity</p>
+      <div class="control-section"><h3><span>01</span> Loading schedule</h3><label class="select-label" for="schedule">Pattern</label><select id="schedule"><option value="single">One bout, then rest</option><option value="repeated">Repeated load / rest</option><option value="constant">Constant load</option></select><div id="schedule-controls"></div></div>
+      <div class="control-section"><h3><span>02</span> Response parameters</h3><div id="response-controls"></div></div>
+      <details class="control-section initial"><summary>03 <span>Initial state</span></summary><div id="initial-controls"></div></details>
+      <p class="control-foot">All quantities are dimensionless. Parameters describe an illustrative model, not fitted muscle data.</p>
+    </aside>
+    <section class="results" aria-label="Simulation results">
+      <div class="preset-row"><span>START WITH</span><button data-preset="recovery" class="active">Recovery overshoot</button><button data-preset="cycles">Sustained cycles</button><button data-preset="timing">Long load blocks</button></div>
+      <div id="error" role="alert" hidden></div>
+      <div class="metrics" aria-live="polite" aria-atomic="true">
+        <div><span id="load-metric-label">AT END OF LOAD</span><strong id="metric-load">—</strong><small>of initial capacity</small></div>
+        <div><span>FIRST RECOVERY PEAK</span><strong id="metric-peak" class="teal">—</strong><small id="metric-peak-note">after loading</small></div>
+        <div><span>AT END OF SIMULATION</span><strong id="metric-final">—</strong><small id="metric-final-note">of initial capacity</small></div>
+      </div>
+      <article class="chart-card primary-chart">
+        <div class="card-head"><div><p class="eyebrow">SYSTEM RESPONSE</p><h2>Adaptive capacity <em>C</em></h2></div><button id="export-svg" class="icon-button" title="Download capacity chart as SVG" aria-label="Download capacity chart as SVG">↓ <span>SVG</span></button></div>
+        <div class="chart-note"><span>Percent of initial capacity</span><span class="load-key"><i></i> Loading interval</span></div>
+        <div id="capacity-chart" class="chart-wrap"></div>
+        <div class="legend"><span><i style="--line:#1e7461"></i>Your schedule</span><label><input type="checkbox" id="compare-high"><i style="--line:#b25f4c"></i>Constant peak load</label><label><input type="checkbox" id="compare-mean"><i style="--line:#ac862d"></i>Constant mean load</label><label><input type="checkbox" id="compare-none"><i style="--line:#85908c"></i>No load</label></div>
+        <p class="chart-caption" id="response-caption"></p>
+      </article>
+      <div class="secondary-grid">
+        <article class="chart-card"><div class="card-head"><div><p class="eyebrow">INTERNAL STATES</p><h2 id="state-heading">Signal & fatigue</h2></div></div><div id="state-chart" class="chart-wrap small"></div><div class="legend state-legend"><span id="signal-legend"><i style="--line:#ac862d"></i>Adaptation A</span><span><i style="--line:#657fba"></i>Fatigue F</span></div></article>
+        <article class="chart-card"><div class="card-head"><div><p class="eyebrow">EXTERNAL INPUT</p><h2>Applied load <em>u</em></h2></div><span class="small-stat" id="mean-load"></span></div><div id="load-chart" class="chart-wrap small"></div><div class="legend"><span><i style="--line:#7b8780"></i>Load over time</span></div></article>
+      </div>
+      <div class="insight"><span class="insight-mark" aria-hidden="true">↗</span><div><h3 id="insight-title">The memory makes the difference.</h3><p id="insight-body"></p></div></div>
+      <details class="equations"><summary>The model & numerical method <span>+</span></summary><div class="equation-content"><div id="equation-text" class="math"></div><p><b>A</b> retains the adaptation signal; <b>F</b> accumulates fatigue; <b>C</b> is adaptive capacity. The two-state model uses the immediate stimulus u² in place of A. None of these states is a clinical injury measure.</p><p>Input switches are resolved exactly. The A and F filters are advanced analytically; capacity is integrated with fourth-order Runge–Kutta in log C, at steps no larger than 0.01 or one tenth of the smallest active time constant. Very small capacities can underflow to numerical zero.</p><p>Constant-mean comparisons use the mean input over the displayed time horizon. They illustrate a restricted comparison. The paper’s optimal-constant argument concerns arbitrary memoryless payoff functions; these models explicitly have memory.</p><p id="theory-note"></p></div></details>
+      <div class="export-row"><span>Keep this experiment.</span><div><button id="share" class="button secondary">Copy settings link</button><button id="export-json" class="button secondary">Settings JSON</button><button id="export-csv" class="button primary">Download CSV <span aria-hidden="true">↓</span></button></div></div>
+    </section>
+  </div>
+</main>
+<footer><span>Antifragility Lab <span class="footer-dot">·</span> A working mathematical investigation</span><span>Variation, memory, and the limits of static response.</span></footer>
+<div id="toast" role="status" aria-live="polite"></div>
+<noscript>This simulator requires JavaScript. The working paper is available from the link above.</noscript>
+</body></html>

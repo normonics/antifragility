@@ -1,2 +1,10 @@
-# antifragility
-Interactive antifragility lab and the working paper Antifragility Cannot Be Reduced to Convexity, by Joseph Norman.
+# Antifragility Lab
+
+Interactive stress, recovery, and adaptation models, and the working paper *Antifragility Cannot Be Reduced to Convexity* by Joseph Norman.
+
+- [Open the interactive lab](https://normonics.github.io/antifragility/)
+- [Read the latest PDF](https://normonics.github.io/antifragility/paper.pdf)
+
+The models are illustrative and uncalibrated. All quantities are dimensionless. Calculations run in the browser.
+
+This repository contains the published site. GitHub Pages serves the root of the main branch. paper.pdf contains the current working paper.

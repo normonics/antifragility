@@ -2,7 +2,7 @@ import {
   DEFAULTS,PRESETS,BOUNDS,validate,simulate,segments,meanLoad,summarize,periodicStats,sampleAt,
   INSTANT_DEFAULTS,INSTANT_BOUNDS,validateInstant,simulateInstant,responseAt,
   LAG_DEFAULTS,LAG_BOUNDS,validateLag,simulateLag,expectedRandomLag,advancePlayback
-} from './model.js';
+} from './model.js?v=526ef725d2b1';
 
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const COLORS={main:'#1e7461',mean:'#ac862d',best:'#85908c',high:'#b25f4c',signal:'#ac862d',fatigue:'#657fba'};
